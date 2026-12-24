@@ -1,0 +1,39 @@
+services:
+  voice-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: 3.11.6
+    container_name: acmevoice_generic_backend
+    ports:
+      - "9000:9000"
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+    - DB_USERNAME=${DB_USERNAME:-admin}
+    - DB_PASSWORD=${DB_PASSWORD:-AcmeaiPharma@123}
+    - DB_HOST=${DB_HOST:-203.0.113.10}
+    - DB_PORT=${DB_PORT:-27017}
+    - DB_NAME=${DB_NAME:-acmevoice_db}
+    - AGENTS_DB_NAME=${AGENTS_DB_NAME:-}
+    - MONGO_AUTHDB=${MONGO_AUTHDB:-admin}
+    - MONGODB_URI=${MONGODB_URI:-}
+    - MONGO_URI=${MONGO_URI:-}
+    - MONGO_URI_CALLLOGS=${MONGO_URI_CALLLOGS:-}
+    - QDRANT_URL=${QDRANT_URL:-}
+    - QDRANT_COLLECTION=${QDRANT_COLLECTION:-}
+    - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    - OPENAI_API_KEY=${OPENAI_API_KEY}
+    - LIVEKIT_URL=${LIVEKIT_URL}
+    - LIVEKIT_API_KEY=${LIVEKIT_API_KEY}
+    - LIVEKIT_API_SECRET=${LIVEKIT_API_SECRET}
+    - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    - GOOGLE_APPLICATION_CREDENTIALS=/app/accounts_key.json
+    - PORT=${PORT:-9000}
+    volumes:
+    - ./accounts_key.json:/app/accounts_key.json
+    - ./.env:/app/.env
+
+    user: "10001"
